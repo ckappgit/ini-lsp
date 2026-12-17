@@ -1,0 +1,129 @@
+{
+  "name": "inilsp",
+  "displayName": "INI Language Server",
+  "publisher": "inilsp",
+  "version": "0.0.1",
+  "description": "Temporary AI-generated INI language server and VS Code extension",
+  "license": "GPL-3.0-only",
+  "author": "",
+  "type": "commonjs",
+  "main": "client.js",
+  "bin": {
+    "inilsp": "dist/server.js"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:ini",
+    "onCommand:inilsp.restartServer"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ini",
+        "aliases": [
+          "INI",
+          "ini"
+        ],
+        "extensions": [
+          ".ini"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ini",
+        "scopeName": "source.inilsp",
+        "path": "./syntaxes/ini.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "inilsp.restartServer",
+        "category": "INI Language Server",
+        "title": "Restart Server"
+      }
+    ],
+    "configuration": {
+      "title": "INI Language Server",
+      "properties": {
+        "inilsp.allowColonSeparator": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Allow ':' as a property separator."
+        },
+        "inilsp.allowInlineComments": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Recognize inline comments after horizontal whitespace."
+        },
+        "inilsp.allowGlobalProperties": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Allow properties before the first section."
+        },
+        "inilsp.duplicateKeySeverity": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warning",
+            "ignore"
+          ],
+          "default": "warning",
+          "scope": "resource",
+          "description": "Diagnostic severity for duplicate keys in the same effective scope."
+        },
+        "inilsp.diagnosticsDebounceMs": {
+          "type": "number",
+          "default": 150,
+          "minimum": 0,
+          "maximum": 2000,
+          "scope": "resource",
+          "description": "Delay before publishing diagnostics after a document change."
+        },
+        "inilsp.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Trace communication with the INI language server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -w -p tsconfig.json",
+    "start": "node dist/server.js --stdio",
+    "test": "npm run build && node --test test/*.test.js",
+    "test:vscode": "npm run build && node test/vscode/run.js",
+    "test:all": "npm test && npm run test:vscode",
+    "benchmark": "npm run build && node scripts/benchmark.js",
+    "package": "vsce package --allow-missing-repository",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "vscode:prepublish": "npm run build"
+  },
+  "engines": {
+    "node": ">=20",
+    "vscode": "^1.91.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^12.0.0",
+    "vscode-languageserver": "^11.0.2",
+    "vscode-languageserver-textdocument": "^1.0.16"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/vsce": "3.6.2",
+    "typescript": "^7.0.2"
+  }
+}

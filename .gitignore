@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build and test output
+dist/
+coverage/
+.nyc_output/
+.vscode-test/
+*.tsbuildinfo
+
+# Packaged extensions
+*.vsix
+
+# Logs, caches, and temporary files
+*.log
+*.tmp
+*.temp
+*.pid
+*.swp
+*.swo
+*~
+.cache/
+.tmp/
+tmp/
+temp/
+.eslintcache
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.fleet/
+
+# Local environment files
+.env
+.env.*
+!.env.example
