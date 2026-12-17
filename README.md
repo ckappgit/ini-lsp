@@ -1,5 +1,9 @@
 # ini-lsp
 
+<p align="center">
+  <img src="icon.png" width="128" alt="ini-lsp logo">
+</p>
+
 A fault-tolerant INI language server and VS Code extension implemented with TypeScript, `vscode-languageserver`, and `vscode-languageclient`.
 
 ## Project status and AI disclosure
