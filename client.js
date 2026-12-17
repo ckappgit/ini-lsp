@@ -17,20 +17,20 @@ async function activate(context) {
       { scheme: "untitled", language: "ini" },
     ],
     synchronize: {
-      configurationSection: "inilsp",
+      configurationSection: "ini-lsp",
     },
-    initializationOptions: createInitializationOptions(workspace.getConfiguration("inilsp")),
+    initializationOptions: createInitializationOptions(workspace.getConfiguration("ini-lsp")),
   };
 
   client = new LanguageClient(
-    "inilsp",
+    "ini-lsp",
     "INI Language Server",
     serverOptions,
     clientOptions,
   );
 
   context.subscriptions.push(
-    commands.registerCommand("inilsp.restartServer", async () => {
+    commands.registerCommand("ini-lsp.restartServer", async () => {
       await client?.restart();
     }),
   );

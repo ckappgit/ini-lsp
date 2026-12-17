@@ -15,7 +15,7 @@ async function waitFor(predicate, timeoutMs = 15000) {
 }
 
 async function run() {
-  const extension = vscode.extensions.getExtension("inilsp.inilsp");
+  const extension = vscode.extensions.getExtension("ini-lsp.ini-lsp");
   assert.ok(extension, "The development extension was not found.");
   await extension.activate();
 

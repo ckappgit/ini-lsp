@@ -61,8 +61,8 @@ export function extractSettings(value: unknown): IniSettings {
     return defaultSettings;
   }
 
-  if (isRecord(value.inilsp)) {
-    return normalizeSettings(value.inilsp);
+  if (isRecord(value["ini-lsp"])) {
+    return normalizeSettings(value["ini-lsp"]);
   }
 
   if (isRecord(value.ini)) {

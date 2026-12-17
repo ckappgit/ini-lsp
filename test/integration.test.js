@@ -133,10 +133,10 @@ test("serves diagnostics and language features over stdio", async (t) => {
     rootUri: null,
     capabilities: {},
     initializationOptions: {
-      inilsp: { diagnosticsDebounceMs: 0 },
+      "ini-lsp": { diagnosticsDebounceMs: 0 },
     },
   });
-  assert.equal(initialized.serverInfo.name, "inilsp");
+  assert.equal(initialized.serverInfo.name, "ini-lsp");
   assert.equal(initialized.serverInfo.version, "0.0.1");
   assert.equal(initialized.capabilities.textDocumentSync, 2);
   assert.equal(initialized.capabilities.documentHighlightProvider, true);
@@ -273,7 +273,7 @@ test("debounced diagnostics publish only the latest rapid change", async (t) => 
     rootUri: null,
     capabilities: {},
     initializationOptions: {
-      inilsp: { diagnosticsDebounceMs: 80 },
+      "ini-lsp": { diagnosticsDebounceMs: 80 },
     },
   });
   client.notify("initialized", {});

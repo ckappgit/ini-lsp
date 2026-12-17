@@ -48,7 +48,7 @@ connection.onInitialize((params: InitializeParams): InitializeResult => {
       },
     },
     serverInfo: {
-      name: "inilsp",
+      name: "ini-lsp",
       version: "0.0.1",
     },
   };

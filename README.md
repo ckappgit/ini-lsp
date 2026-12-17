@@ -1,4 +1,4 @@
-# inilsp
+# ini-lsp
 
 A fault-tolerant INI language server and VS Code extension implemented with TypeScript, `vscode-languageserver`, and `vscode-languageclient`.
 
@@ -39,7 +39,7 @@ The server communicates over stdio. This repository also includes a VS Code exte
 
 The launch task builds the TypeScript language server automatically. The extension entry point is `client.js`, so no VS Code type package is required.
 
-Use **Output → INI Language Server** to inspect client and server logs. Set `inilsp.trace.server` to `messages` or `verbose` for protocol traces. Run **INI Language Server: Restart Server** from the Command Palette to restart the server.
+Use **Output → INI Language Server** to inspect client and server logs. Set `ini-lsp.trace.server` to `messages` or `verbose` for protocol traces. Run **INI Language Server: Restart Server** from the Command Palette to restart the server.
 
 The example contains an intentional duplicate key in `[duplicates]` to demonstrate diagnostics. The repeated `[server]` headers demonstrate scope-aware highlighting and rename.
 
@@ -47,7 +47,7 @@ The example contains an intentional duplicate key in `[duplicates]` to demonstra
 
 ```sh
 npm run package
-code --install-extension inilsp-0.0.1.vsix
+code --install-extension ini-lsp-0.0.1.vsix
 ```
 
 The package command runs the build automatically and includes the compiled server, extension entry point, grammar, license, and production dependencies.
@@ -102,11 +102,11 @@ Inline comments are disabled by default so that `#` and `;` remain part of value
 
 ## Configuration
 
-Settings can be supplied through `initializationOptions.inilsp` or `workspace/didChangeConfiguration` under the `inilsp` key.
+Settings can be supplied through `initializationOptions.ini-lsp` or `workspace/didChangeConfiguration` under the `ini-lsp` key.
 
 ```json
 {
-  "inilsp": {
+  "ini-lsp": {
     "allowColonSeparator": true,
     "allowInlineComments": false,
     "allowGlobalProperties": true,

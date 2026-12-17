@@ -108,7 +108,7 @@ export class DocumentService {
         severity:
           item.severity === "error" ? DiagnosticSeverity.Error : DiagnosticSeverity.Warning,
         code: item.code,
-        source: "inilsp",
+        source: "ini-lsp",
       };
       if (item.relatedRange !== undefined && item.relatedMessage !== undefined) {
         diagnostic.relatedInformation = [

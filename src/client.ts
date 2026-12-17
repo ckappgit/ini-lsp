@@ -6,7 +6,7 @@ export function createInitializationOptions(
   configuration: ConfigurationReader,
 ): Record<string, unknown> {
   return {
-    inilsp: {
+    "ini-lsp": {
       allowColonSeparator: configuration.get("allowColonSeparator", true),
       allowInlineComments: configuration.get("allowInlineComments", false),
       allowGlobalProperties: configuration.get("allowGlobalProperties", true),

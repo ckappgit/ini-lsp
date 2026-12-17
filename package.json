@@ -1,7 +1,7 @@
 {
-  "name": "inilsp",
+  "name": "ini-lsp",
   "displayName": "INI Language Server",
-  "publisher": "inilsp",
+  "publisher": "ini-lsp",
   "version": "0.0.1",
   "description": "Temporary AI-generated INI language server and VS Code extension",
   "license": "GPL-3.0-only",
@@ -9,14 +9,14 @@
   "type": "commonjs",
   "main": "client.js",
   "bin": {
-    "inilsp": "dist/server.js"
+    "ini-lsp": "dist/server.js"
   },
   "categories": [
     "Programming Languages"
   ],
   "activationEvents": [
     "onLanguage:ini",
-    "onCommand:inilsp.restartServer"
+    "onCommand:ini-lsp.restartServer"
   ],
   "contributes": {
     "languages": [
@@ -35,13 +35,13 @@
     "grammars": [
       {
         "language": "ini",
-        "scopeName": "source.inilsp",
+        "scopeName": "source.ini-lsp",
         "path": "./syntaxes/ini.tmLanguage.json"
       }
     ],
     "commands": [
       {
-        "command": "inilsp.restartServer",
+        "command": "ini-lsp.restartServer",
         "category": "INI Language Server",
         "title": "Restart Server"
       }
@@ -49,25 +49,25 @@
     "configuration": {
       "title": "INI Language Server",
       "properties": {
-        "inilsp.allowColonSeparator": {
+        "ini-lsp.allowColonSeparator": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
           "description": "Allow ':' as a property separator."
         },
-        "inilsp.allowInlineComments": {
+        "ini-lsp.allowInlineComments": {
           "type": "boolean",
           "default": false,
           "scope": "resource",
           "description": "Recognize inline comments after horizontal whitespace."
         },
-        "inilsp.allowGlobalProperties": {
+        "ini-lsp.allowGlobalProperties": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
           "description": "Allow properties before the first section."
         },
-        "inilsp.duplicateKeySeverity": {
+        "ini-lsp.duplicateKeySeverity": {
           "type": "string",
           "enum": [
             "error",
@@ -78,7 +78,7 @@
           "scope": "resource",
           "description": "Diagnostic severity for duplicate keys in the same effective scope."
         },
-        "inilsp.diagnosticsDebounceMs": {
+        "ini-lsp.diagnosticsDebounceMs": {
           "type": "number",
           "default": 150,
           "minimum": 0,
@@ -86,7 +86,7 @@
           "scope": "resource",
           "description": "Delay before publishing diagnostics after a document change."
         },
-        "inilsp.trace.server": {
+        "ini-lsp.trace.server": {
           "type": "string",
           "enum": [
             "off",

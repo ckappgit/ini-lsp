@@ -17,7 +17,7 @@ test("creates server initialization options from VS Code configuration", () => {
   });
 
   assert.deepEqual(options, {
-    inilsp: {
+    "ini-lsp": {
       allowColonSeparator: false,
       allowInlineComments: true,
       allowGlobalProperties: false,
@@ -34,7 +34,7 @@ test("uses server defaults when VS Code settings are absent", () => {
     },
   });
 
-  assert.deepEqual(options.inilsp, {
+  assert.deepEqual(options["ini-lsp"], {
     allowColonSeparator: true,
     allowInlineComments: false,
     allowGlobalProperties: true,
