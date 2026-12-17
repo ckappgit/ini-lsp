@@ -15,7 +15,7 @@ async function waitFor(predicate, timeoutMs = 15000) {
 }
 
 async function run() {
-  const extension = vscode.extensions.getExtension("ini-lsp.ini-lsp");
+  const extension = vscode.extensions.getExtension("ckappgit.ini-lsp");
   assert.ok(extension, "The development extension was not found.");
   await extension.activate();
 

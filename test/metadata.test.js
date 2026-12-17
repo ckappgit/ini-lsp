@@ -5,7 +5,7 @@ const manifest = require("../package.json");
 
 test("package metadata uses the unified name, version, and GPLv3-only license", () => {
   assert.equal(manifest.name, "ini-lsp");
-  assert.equal(manifest.publisher, "ini-lsp");
+  assert.equal(manifest.publisher, "ckappgit");
   assert.equal(manifest.version, "0.0.1");
   assert.equal(manifest.license, "GPL-3.0-only");
   assert.match(manifest.description, /AI-generated/);
