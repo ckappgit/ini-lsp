@@ -113,6 +113,14 @@ test("property completion replaces the whole existing key", () => {
   });
 });
 
+test("property completion treats repeated section headers as one effective scope", () => {
+  const { document, parsed } = create("[server]\nhost=local\n[server]\n\n[client]\ntimeout=30\n");
+  const items = getCompletions(document, parsed, { line: 3, character: 0 });
+
+  assert.ok(items.every((item) => item.label !== "host"));
+  assert.ok(items.some((item) => item.label === "timeout"));
+});
+
 test("property completion respects the colon separator setting", () => {
   const { document, parsed } = create("[client]\nport=1\n[server]\npo:");
   const enabled = getCompletions(document, parsed, { line: 3, character: 3 }, true);

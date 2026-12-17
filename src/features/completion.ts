@@ -59,6 +59,13 @@ function sectionCompletions(
   return items;
 }
 
+function isInCurrentScope(property: IniProperty, section: IniSection | null): boolean {
+  if (property.section === null || section === null) {
+    return property.section === null && section === null;
+  }
+  return property.section.name === section.name;
+}
+
 function propertyCompletions(
   document: TextDocument,
   parsed: IniDocument,
@@ -92,7 +99,7 @@ function propertyCompletions(
   const candidates = new Map<string, Set<string>>();
 
   for (const property of parsed.properties) {
-    if (property === currentProperty || property.section !== section) {
+    if (property === currentProperty || !isInCurrentScope(property, section)) {
       let origins = candidates.get(property.key);
       if (origins === undefined) {
         origins = new Set<string>();
