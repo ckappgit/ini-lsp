@@ -2,7 +2,7 @@
   "name": "ini-lsp",
   "displayName": "INI Language Server",
   "publisher": "ckappgit",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Temporary AI-generated INI language server and VS Code extension",
   "icon": "icon.png",
   "repository": {

@@ -137,7 +137,7 @@ test("serves diagnostics and language features over stdio", async (t) => {
     },
   });
   assert.equal(initialized.serverInfo.name, "ini-lsp");
-  assert.equal(initialized.serverInfo.version, "0.0.1");
+  assert.equal(initialized.serverInfo.version, "0.0.2");
   assert.equal(initialized.capabilities.textDocumentSync, 2);
   assert.equal(initialized.capabilities.documentHighlightProvider, true);
   assert.equal(initialized.capabilities.selectionRangeProvider, true);

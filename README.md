@@ -15,7 +15,7 @@ A fault-tolerant INI language server and VS Code extension implemented with Type
 >
 > **If a fully human-authored alternative becomes available, this project will be proactively retired in favor of that alternative.**
 
-The unified project, server, extension, and distribution version is **`0.0.1`**. This is an initial placeholder release rather than a long-term stability commitment.
+The unified project, server, extension, and distribution version is **`0.0.2`**. This is an initial placeholder release rather than a long-term stability commitment.
 
 ## Features
 
@@ -51,7 +51,7 @@ The example contains an intentional duplicate key in `[duplicates]` to demonstra
 
 ```sh
 npm run package
-code --install-extension ini-lsp-0.0.1.vsix
+code --install-extension ini-lsp-0.0.2.vsix
 ```
 
 The package command runs the build automatically and includes the compiled server, extension entry point, grammar, license, and production dependencies.
