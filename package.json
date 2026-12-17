@@ -5,6 +5,10 @@
   "version": "0.0.1",
   "description": "Temporary AI-generated INI language server and VS Code extension",
   "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ckappgit/ini-lsp.git"
+  },
   "license": "GPL-3.0-only",
   "author": "",
   "type": "commonjs",
